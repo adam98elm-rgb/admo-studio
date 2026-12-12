@@ -25,6 +25,10 @@
     aspect-ratio: 1 / 1;
   }
 
+  .drive-hero-frame {
+    width: 160%;
+  }
+
   .hero-content::before {
     top: -32px;
     width: calc(100% + 24px);
