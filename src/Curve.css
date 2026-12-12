@@ -1,7 +1,7 @@
 .hero-media {
   width: min(100%, 1920px);
   align-self: center;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 2.15 / 1;
 }
 
 .hero-content::before {
