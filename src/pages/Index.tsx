@@ -32,6 +32,18 @@ const Index = () => {
     document.title = lang === "da" ? "ADMO — Kreativ markedsføring & indhold" : "ADMO — Creative marketing & content";
     return () => window.removeEventListener("scroll", onScroll);
   }, [lang]);
+  useEffect(() => {
+    const container = document.querySelector(".hero-media");
+    if (!container) return;
+    const frame = document.createElement("iframe");
+    frame.src = "https://drive.google.com/file/d/1QykZTkLiMZ1v9xe9J0G6ufDys25vbboo/preview?autoplay=1&mute=1";
+    frame.title = "ADMO hero video";
+    frame.allow = "autoplay; fullscreen";
+    frame.setAttribute("allowfullscreen", "true");
+    frame.className = "drive-hero-frame";
+    container.appendChild(frame);
+    return () => frame.remove();
+  }, []);
   const switchLang = (next: Lang) => { setLang(next); localStorage.setItem("admo-language", next); };
   const filters = lang === "da" ? ["Alle projekter", "Produktion", "Sociale medier", "Influencer", "Hjemmesider", "Restaurant"] : ["All projects", "Production", "Social media", "Influencer", "Websites", "Restaurant"];
   const openMail = (e: React.FormEvent<HTMLFormElement>) => {
