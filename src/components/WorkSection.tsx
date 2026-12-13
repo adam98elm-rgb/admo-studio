@@ -40,8 +40,8 @@ export default function WorkSection({ lang }: { lang: Language }) {
       <div className="work-section light-section" id="work">
         <div className="section-label">03 / {t.workLabel}</div>
         <div className="brand-film-grid">
-          <div className="brand-film-media"><video src="/media/admo-cars.mp4" controls muted loop playsInline preload="metadata" aria-label={lang === "da" ? "Professionel kampagnefilm" : "Professional campaign film"}/></div>
-          <div className="brand-film-media food-film-media"><video src="/media/food-cinematic.mp4" controls muted loop playsInline preload="metadata" aria-label={lang === "da" ? "Professionel madfilm" : "Professional food film"}/></div>
+          <div className="brand-film-media"><video src="/media/admo-cars.mp4" controls muted loop autoPlay playsInline preload="metadata" aria-label={lang === "da" ? "Professionel kampagnefilm" : "Professional campaign film"}/></div>
+          <div className="brand-film-media food-film-media"><video src="/media/food-cinematic.mp4" controls muted loop autoPlay playsInline preload="metadata" aria-label={lang === "da" ? "Professionel madfilm" : "Professional food film"}/></div>
         </div>
       </div>
     </section>
