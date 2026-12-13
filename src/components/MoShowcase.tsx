@@ -1,4 +1,5 @@
-import { ArrowRight, ArrowUpRight, Instagram, Music2, Phone } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Instagram, Music2, Phone } from "lucide-react";
+import { useRef } from "react";
 import { moInstagramPosts } from "@/data/moInstagramPosts";
 
 type Language = "da" | "en";
@@ -41,6 +42,11 @@ const content = {
 
 export default function MoShowcase({ lang }: { lang: Language }) {
   const t = content[lang];
+  const postsRef = useRef<HTMLDivElement>(null);
+
+  const scrollPosts = (direction: -1 | 1) => {
+    postsRef.current?.scrollBy({ left: direction * postsRef.current.clientWidth * 0.8, behavior: "smooth" });
+  };
 
   return <section id="influencers" className="mo-showcase dark-section">
     <div className="section-label">05 / {t.label}</div>
@@ -59,8 +65,8 @@ export default function MoShowcase({ lang }: { lang: Language }) {
       </div>
     </div>
 
-    <div className="mo-content-head"><span>{t.posts}</span><span>{String(moInstagramPosts.length).padStart(2, "0")}</span></div>
-    {moInstagramPosts.length ? <div className="mo-post-grid" role="region" aria-label={`${t.posts} — ${lang === "da" ? "swajp for at se flere opslag" : "swipe to browse posts"}`} tabIndex={0}>{moInstagramPosts.map((post, index) => <article className="mo-post-card" key={`${post.instagramUrl}-${index}`}>
+    <div className="mo-posts-toolbar"><div className="mo-content-head"><span>{t.posts}</span><span>{String(moInstagramPosts.length).padStart(2, "0")}</span></div>{moInstagramPosts.length > 1 && <div className="mo-carousel-controls"><button type="button" aria-label={lang === "da" ? "Forrige opslag" : "Previous post"} onClick={() => scrollPosts(-1)}><ArrowLeft size={17}/></button><button type="button" aria-label={lang === "da" ? "Næste opslag" : "Next post"} onClick={() => scrollPosts(1)}><ArrowRight size={17}/></button></div>}</div>
+    {moInstagramPosts.length ? <div ref={postsRef} className="mo-post-grid" role="region" aria-label={`${t.posts} — ${lang === "da" ? "swajp for at se flere opslag" : "swipe to browse posts"}`} tabIndex={0}>{moInstagramPosts.map((post, index) => <article className="mo-post-card" key={`${post.instagramUrl}-${index}`}>
       <div className={`mo-post-media ${post.type === "instagram" ? "is-instagram-embed" : ""}`}>
         {post.type === "instagram" ? <iframe title={post.title} src={getInstagramEmbedUrl(post.instagramUrl)} loading="lazy" allow="autoplay; encrypted-media; picture-in-picture" referrerPolicy="strict-origin-when-cross-origin"/> : post.type === "video" ? <video src={post.src} muted loop autoPlay playsInline preload="metadata"/> : <img src={post.src} alt={post.title} loading="lazy"/>}
       </div>
