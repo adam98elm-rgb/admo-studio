@@ -60,7 +60,7 @@ export default function MoShowcase({ lang }: { lang: Language }) {
     </div>
 
     <div className="mo-content-head"><span>{t.posts}</span><span>{String(moInstagramPosts.length).padStart(2, "0")}</span></div>
-    {moInstagramPosts.length ? <div className="mo-post-grid">{moInstagramPosts.map((post, index) => <article className="mo-post-card" key={`${post.instagramUrl}-${index}`}>
+    {moInstagramPosts.length ? <div className="mo-post-grid" role="region" aria-label={`${t.posts} — ${lang === "da" ? "swajp for at se flere opslag" : "swipe to browse posts"}`} tabIndex={0}>{moInstagramPosts.map((post, index) => <article className="mo-post-card" key={`${post.instagramUrl}-${index}`}>
       <div className={`mo-post-media ${post.type === "instagram" ? "is-instagram-embed" : ""}`}>
         {post.type === "instagram" ? <iframe title={post.title} src={getInstagramEmbedUrl(post.instagramUrl)} loading="lazy" allow="autoplay; encrypted-media; picture-in-picture" referrerPolicy="strict-origin-when-cross-origin"/> : post.type === "video" ? <video src={post.src} muted loop autoPlay playsInline preload="metadata"/> : <img src={post.src} alt={post.title} loading="lazy"/>}
       </div>
