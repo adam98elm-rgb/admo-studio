@@ -64,7 +64,7 @@ export default function WorkSection({ lang }: { lang: Language }) {
         <div className="brand-film-caption"><div><h3>{t.car}</h3><p>{t.filmDescription}</p></div><span>01 / 02</span></div>
       </article>
       <article className="brand-film-card">
-        <div className="brand-film-media"><iframe src="https://drive.google.com/file/d/15Wxz4Pyjf13FnJyilUTdYplU6kaLtWdn/preview" title={t.food} loading="lazy" allow="autoplay; fullscreen" allowFullScreen/><span className="media-kind">{t.filmTag}</span></div>
+        <div className="brand-film-media"><video src="https://drive.google.com/uc?export=download&id=15Wxz4Pyjf13FnJyilUTdYplU6kaLtWdn" controls muted loop playsInline preload="metadata" aria-label={t.food}/></div>
         <div className="brand-film-caption"><div><h3>{t.food}</h3><p>{t.filmDescription}</p></div><span>02 / 02</span></div>
       </article>
     </div>}
