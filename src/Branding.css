@@ -6,21 +6,21 @@
 
 .brand-logo {
   display: block;
-  width: 118px;
-  height: 38px;
+  width: 148px;
+  height: 46px;
   object-fit: contain;
   object-position: left center;
   mix-blend-mode: screen;
 }
 
 .site-footer .brand-logo {
-  width: 104px;
-  height: 34px;
+  width: 130px;
+  height: 42px;
 }
 
 @media (max-width: 760px) {
   .brand-logo {
-    width: 104px;
-    height: 34px;
+    width: 126px;
+    height: 40px;
   }
 }
