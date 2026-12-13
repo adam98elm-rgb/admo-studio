@@ -10,5 +10,6 @@ import "./SectionCopy.css";
 import "./Polish.css";
 import "./SocialButtons.css";
 import "./ReferenceMarquee.css";
+import "./HeroMobile.css";
 
 createRoot(document.getElementById("root")!).render(<App />);
