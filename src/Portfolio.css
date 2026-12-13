@@ -45,6 +45,19 @@
   background: #121416;
 }
 
+@media (min-width: 761px) {
+  .food-film-media {
+    width: min(100%, 300px);
+    max-height: 535px;
+    aspect-ratio: 9 / 16;
+    justify-self: center;
+  }
+
+  .food-film-media video {
+    object-fit: contain;
+  }
+}
+
 .media-kind {
   position: absolute;
   left: 12px;
