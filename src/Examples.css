@@ -1,0 +1,57 @@
+/* Editorial sample photography — illustrative imagery, not client case studies. */
+.project-1 .asset-placeholder {
+  background-image: linear-gradient(0deg, rgba(8, 9, 11, 0.34), rgba(8, 9, 11, 0.03)), url("https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1400&q=85");
+}
+
+.project-2 .asset-placeholder {
+  background-image: linear-gradient(0deg, rgba(8, 9, 11, 0.34), rgba(8, 9, 11, 0.03)), url("https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=85");
+}
+
+.project-3 .asset-placeholder {
+  background-image: linear-gradient(0deg, rgba(8, 9, 11, 0.34), rgba(8, 9, 11, 0.03)), url("https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=85");
+}
+
+.restaurant-image .asset-placeholder {
+  background-image: linear-gradient(0deg, rgba(8, 9, 11, 0.25), rgba(8, 9, 11, 0.02)), url("https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1400&q=85");
+}
+
+.about-image .asset-placeholder {
+  background-image: linear-gradient(0deg, rgba(8, 9, 11, 0.2), rgba(8, 9, 11, 0.02)), url("https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1200&q=85");
+}
+
+.project-visual .asset-placeholder,
+.restaurant-image .asset-placeholder,
+.about-image .asset-placeholder {
+  background-position: center;
+  background-size: cover;
+}
+
+.project-visual .asset-placeholder > *,
+.restaurant-image .asset-placeholder > *,
+.about-image .asset-placeholder > * {
+  visibility: hidden;
+}
+
+.project-visual .asset-placeholder::after,
+.restaurant-image .asset-placeholder::after,
+.about-image .asset-placeholder::after {
+  position: absolute;
+  left: 16px;
+  bottom: 15px;
+  color: #fff;
+  font: 600 8px 'DM Sans', sans-serif;
+  letter-spacing: 0.13em;
+  text-shadow: 0 1px 5px rgba(0, 0, 0, 0.55);
+}
+
+html[lang="da"] .project-visual .asset-placeholder::after,
+html[lang="da"] .restaurant-image .asset-placeholder::after,
+html[lang="da"] .about-image .asset-placeholder::after {
+  content: "EKSEMPELBILLEDE · IKKE KUNDECASE";
+}
+
+html[lang="en"] .project-visual .asset-placeholder::after,
+html[lang="en"] .restaurant-image .asset-placeholder::after,
+html[lang="en"] .about-image .asset-placeholder::after {
+  content: "SAMPLE IMAGE · NOT CLIENT WORK";
+}

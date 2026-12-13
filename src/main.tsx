@@ -3,5 +3,6 @@ import App from "./App.tsx";
 import "./globals.css";
 import "./App.css";
 import "./Curve.css";
+import "./Examples.css";
 
 createRoot(document.getElementById("root")!).render(<App />);
