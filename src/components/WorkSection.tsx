@@ -18,6 +18,9 @@ const translations = {
     socialText: "Et andet format med et andet formål: hurtigt, platformstilpasset indhold, der skaber nærvær og løbende synlighed. TikTok-indhold er ikke det samme som en professionel brandfilm – vi udvikler begge dele med den rette retning.",
     socialTag: "SOCIALT INDHOLD",
     socialNote: "Flere eksempler på kortformat indhold tilføjes, når materialet er klar til visning.",
+    productLabel: "PRODUKTMARKEDSFØRING",
+    productTitle: "Et stærkt brand fortjener at blive set.",
+    productDescription: "Vi bygger dit brand og gør det synligt på en professionel måde.",
   },
   en: {
     label: "SELECTED WORK",
@@ -33,6 +36,9 @@ const translations = {
     socialText: "A different format with a different purpose: fast, platform-native content for connection and consistent visibility. TikTok content is not the same as a professional brand film — we create both with the right direction.",
     socialTag: "SOCIAL CONTENT",
     socialNote: "More short-form examples will be added when material is ready to share.",
+    productLabel: "PRODUCT MARKETING",
+    productTitle: "A strong brand deserves to be seen.",
+    productDescription: "We build your brand and make it visible in a professional way.",
   },
 } as const;
 
@@ -42,7 +48,7 @@ export default function WorkSection({ lang }: { lang: Language }) {
   const showFilms = filter !== 2;
   const showSocial = filter !== 1;
 
-  return <section className="work-section light-section" id="work">
+  return <><section className="work-section light-section" id="work">
     <div className="section-label">03 / {t.label}</div>
     <div className="section-heading">
       <h2>{t.title}</h2>
@@ -67,5 +73,16 @@ export default function WorkSection({ lang }: { lang: Language }) {
       <div className="short-form-copy"><span className="section-label">{t.socialTag}</span><h3>{t.socialTitle}</h3><p>{t.socialText}</p></div>
       <div className="short-form-note"><span>02 — {t.socialTag}</span><p>{t.socialNote}</p></div>
     </article>}
-  </section>;
+    </section>
+    <section className="product-marketing-section" aria-labelledby="product-marketing-title">
+      <div className="product-marketing-copy">
+        <span className="section-label">{t.productLabel}</span>
+        <h2 id="product-marketing-title">{t.productTitle}</h2>
+        <p>{t.productDescription}</p>
+      </div>
+      <div className="product-marketing-video">
+        <video src="/media/product.mp4" autoPlay muted loop playsInline preload="metadata" tabIndex={-1} aria-label={t.productTitle} onContextMenu={(event) => event.preventDefault()} />
+        <span>{lang === "da" ? "EKSEMPEL · PRODUKTVIDEO" : "EXAMPLE · PRODUCT VIDEO"}</span>
+      </div>
+    </section></>;
 }
