@@ -3,6 +3,11 @@ import { moInstagramPosts } from "@/data/moInstagramPosts";
 
 type Language = "da" | "en";
 
+const getInstagramEmbedUrl = (url: string) => {
+  const reelId = url.match(/\/reel\/([^/?]+)/)?.[1];
+  return reelId ? `https://www.instagram.com/reel/${reelId}/embed/` : url;
+};
+
 const content = {
   da: {
     label: "INFLUENCER & PARTNER",
@@ -50,7 +55,7 @@ export default function MoShowcase({ lang }: { lang: Language }) {
     <div className="mo-content-head"><span>{t.posts}</span><span>{String(moInstagramPosts.length).padStart(2, "0")}</span></div>
     {moInstagramPosts.length ? <div className="mo-post-grid">{moInstagramPosts.map((post, index) => <article className="mo-post-card" key={`${post.instagramUrl}-${index}`}>
       <div className="mo-post-media">
-        {post.type === "instagram" ? <iframe title={post.title} src={`${post.instagramUrl.replace(/\/$/, "")}/embed/`} loading="lazy" allow="encrypted-media; picture-in-picture"/> : post.type === "video" ? <video src={post.src} muted loop autoPlay playsInline preload="metadata"/> : <img src={post.src} alt={post.title} loading="lazy"/>}
+        {post.type === "instagram" ? <iframe title={post.title} src={getInstagramEmbedUrl(post.instagramUrl)} loading="lazy" allow="autoplay; encrypted-media; picture-in-picture" referrerPolicy="strict-origin-when-cross-origin"/> : post.type === "video" ? <video src={post.src} muted loop autoPlay playsInline preload="metadata"/> : <img src={post.src} alt={post.title} loading="lazy"/>}
       </div>
       <div className="mo-post-caption"><h3>{post.title}</h3><a href={post.instagramUrl} target="_blank" rel="noreferrer">{t.view}<ArrowUpRight size={14}/></a></div>
     </article>)}</div> : <div className="mo-empty-state"><div className="mo-empty-mark"><Instagram size={25}/></div><div><h3>{t.emptyTitle}</h3><p>{t.emptyText}</p></div><span>CHEFTEST1 / INSTAGRAM</span></div>}
