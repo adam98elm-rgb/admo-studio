@@ -145,6 +145,16 @@
   white-space: nowrap;
 }
 
+.social-content-aside img {
+  display: block;
+  width: 170px;
+  max-height: 72px;
+  object-fit: contain;
+  object-position: right center;
+  filter: invert(1);
+  mix-blend-mode: multiply;
+}
+
 .social-content-aside span {
   display: block;
   margin-top: 9px;

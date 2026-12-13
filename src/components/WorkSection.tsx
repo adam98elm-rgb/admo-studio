@@ -51,7 +51,7 @@ export default function WorkSection({ lang }: { lang: Language }) {
         <h2>{t.socialTitle}</h2>
         <p>{t.socialText}</p>
       </div>
-      <div className="social-content-aside">ADMO®<span>STRATEGI · INDHOLD · ORGANISK VÆKST</span></div>
+      <div className="social-content-aside"><img src="/media/admo-logo.png" alt="ADMO"/><span>STRATEGI · INDHOLD · ORGANISK VÆKST</span></div>
     </section>
     <section className="product-marketing-section" aria-labelledby="product-marketing-title">
       <div className="product-marketing-copy">
