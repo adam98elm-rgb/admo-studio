@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { ArrowDown, ArrowRight, ArrowUpRight, Menu, X } from "lucide-react";
 import WorkSection from "@/components/WorkSection";
+import NetworkSection from "@/components/NetworkSection";
 import MoShowcase from "@/components/MoShowcase";
 
 type Lang = "da" | "en";
@@ -23,7 +24,6 @@ const Index = () => {
   const [lang, setLang] = useState<Lang>(() => (localStorage.getItem("admo-language") as Lang) || "da");
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-  const [filter, setFilter] = useState(0);
   const [sent, setSent] = useState(false);
   const t = copy[lang];
   useEffect(() => {
@@ -34,7 +34,6 @@ const Index = () => {
     return () => window.removeEventListener("scroll", onScroll);
   }, [lang]);
   const switchLang = (next: Lang) => { setLang(next); localStorage.setItem("admo-language", next); };
-  const filters = lang === "da" ? ["Alle projekter", "Produktion", "Sociale medier", "Influencer", "Hjemmesider", "Restaurant"] : ["All projects", "Production", "Social media", "Influencer", "Websites", "Restaurant"];
   const openMail = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const data = new FormData(e.currentTarget);
@@ -49,6 +48,7 @@ const Index = () => {
       <section id="home" className="hero"><div className="hero-media"><video src="/media/admo2.mp4" aria-label="ADMO hero video" autoPlay muted loop playsInline preload="metadata"/><div className="video-placeholder"><div className="placeholder-mark">ADMO <span>FILM</span></div><p>{lang === "da" ? "Original hero-video indsættes her" : "Original hero video goes here"}</p><small>{lang === "da" ? "Erstat med den leverede MP4 i /public/media/hero.mp4" : "Replace with supplied MP4 at /public/media/hero.mp4"}</small></div></div><div className="hero-shade"/><div className="hero-content"><div className="eyebrow light"><i/>{lang === "da" ? "KREATIVT BUREAU · DANMARK" : "CREATIVE AGENCY · DENMARK"}</div><h1>{t.hero}</h1><p>{t.sub}</p><div className="hero-actions"><a className="button button-light" href="#services">{t.explore}<ArrowRight size={16}/></a><a className="text-link light-link" href="#contact">{t.talk}<ArrowUpRight size={16}/></a></div></div><a className="scroll-hint" href="#intro"><span>SCROLL TO EXPLORE</span><ArrowDown size={15}/></a><span className="hero-index">55° 40′ 34.8″ N&nbsp;&nbsp; 12° 34′ 06.2″ E</span></section>
       <section className="intro-section light-section" id="intro"><div className="section-label">01 / {t.introLabel}</div><div className="intro-grid"><h2>{t.intro}</h2><div><p>{t.introText}</p><a className="text-link" href="#about">{lang === "da" ? "MØD ADMO" : "MEET ADMO"}<ArrowRight size={16}/></a></div></div></section>
       <section id="services" className="services-section dark-section"><div className="section-label">02 / {t.servicesLabel}</div><div className="section-heading"><h2>{t.servicesTitle}</h2><span className="section-side-note">ADMO® — DENMARK<br/>{lang === "da" ? "STRATEGI · INDHOLD · VÆKST" : "STRATEGY · CONTENT · GROWTH"}</span></div><div className="services-list">{t.services.map((s, i) => <article className="service-row" key={s[0]}><span className="service-no">{s[0]}</span><div className="service-main"><h3>{s[1]}</h3><p>{s[2]}</p><div className="service-detail">{serviceDetails[lang].slice(i === 0 ? 0 : i === 1 ? 4 : i === 2 ? 6 : i === 3 ? 8 : 10, i === 0 ? 4 : i === 1 ? 6 : i === 2 ? 8 : i === 3 ? 10 : 13).map(x => <span key={x}>{x}</span>)}</div></div><a href={i === 4 ? "#restaurant" : i === 2 ? "#influencers" : "#contact"} aria-label={`Learn about ${s[1]}`} className="round-arrow"><ArrowUpRight size={18}/></a></article>)}</div></section>
+      <NetworkSection lang={lang} />
       <WorkSection lang={lang} />
       <section id="restaurant" className="restaurant-section"><div className="restaurant-image"><div className="asset-placeholder"><span>ADMO / RESTAURANT</span><b>{lang === "da" ? "ÆGTE RESTAURANTBILLEDE" : "AUTHENTIC RESTAURANT IMAGE"}</b><small>{lang === "da" ? "Plads til jeres visuelle fortælling" : "Space for your visual story"}</small></div></div><div className="restaurant-copy"><div className="section-label">04 / {t.restaurantLabel}</div><h2>{t.restaurantTitle}</h2><p>{t.restaurantText}</p><a href="#contact" className="button button-outline">{t.discover}<ArrowRight size={16}/></a><span className="restaurant-foot">ADMO® — {lang === "da" ? "RESTAURANTER & GASTRONOMI" : "HOSPITALITY & FOOD"}</span></div></section>
       <MoShowcase lang={lang} />

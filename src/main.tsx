@@ -7,5 +7,6 @@ import "./Examples.css";
 import "./Portfolio.css";
 import "./MoShowcase.css";
 import "./Branding.css";
+import "./SectionCopy.css";
 
 createRoot(document.getElementById("root")!).render(<App />);
