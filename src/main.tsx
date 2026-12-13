@@ -4,5 +4,6 @@ import "./globals.css";
 import "./App.css";
 import "./Curve.css";
 import "./Examples.css";
+import "./Portfolio.css";
 
 createRoot(document.getElementById("root")!).render(<App />);
