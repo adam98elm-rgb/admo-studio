@@ -45,6 +45,17 @@
   transform: translateY(-2px);
 }
 
+.hero-actions .button-outline {
+  border-color: rgba(245, 245, 242, 0.72);
+  color: var(--paper);
+}
+
+.hero-actions .button-outline:hover {
+  border-color: var(--paper);
+  background: var(--paper);
+  color: var(--ink);
+}
+
 .text-link {
   transition: opacity 200ms ease, border-color 200ms ease;
 }
