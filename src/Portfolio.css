@@ -235,6 +235,13 @@
   pointer-events: none;
 }
 
+@media (min-width: 761px) {
+  .product-marketing-video {
+    width: min(100%, 900px);
+    margin-inline: auto;
+  }
+}
+
 @media (max-width: 760px) {
   .brand-film-grid {
     grid-template-columns: 1fr;
