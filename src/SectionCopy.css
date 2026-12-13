@@ -85,7 +85,17 @@
 
 .food-film-media {
   grid-column: 1 / -1;
-  aspect-ratio: 2.25 / 1;
+  height: auto;
+  aspect-ratio: auto;
+}
+
+.food-film-media video {
+  position: relative;
+  inset: auto;
+  width: 100%;
+  height: auto;
+  aspect-ratio: auto;
+  object-fit: contain;
 }
 
 .social-content-section {
@@ -166,10 +176,6 @@
 
   .brand-film-grid {
     grid-template-columns: 1fr;
-  }
-
-  .food-film-media {
-    aspect-ratio: 16 / 9;
   }
 
   .social-content-section {
