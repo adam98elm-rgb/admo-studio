@@ -82,7 +82,6 @@ export default function WorkSection({ lang }: { lang: Language }) {
       </div>
       <div className="product-marketing-video">
         <video src="/media/product.mp4" autoPlay muted loop playsInline preload="metadata" tabIndex={-1} aria-label={t.productTitle} onContextMenu={(event) => event.preventDefault()} />
-        <span>{lang === "da" ? "EKSEMPEL · PRODUKTVIDEO" : "EXAMPLE · PRODUCT VIDEO"}</span>
       </div>
     </section></>;
 }
