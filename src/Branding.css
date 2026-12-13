@@ -1,0 +1,26 @@
+.site-header .wordmark,
+.site-footer .wordmark {
+  display: inline-flex;
+  align-items: center;
+}
+
+.brand-logo {
+  display: block;
+  width: 118px;
+  height: 38px;
+  object-fit: contain;
+  object-position: left center;
+  mix-blend-mode: screen;
+}
+
+.site-footer .brand-logo {
+  width: 104px;
+  height: 34px;
+}
+
+@media (max-width: 760px) {
+  .brand-logo {
+    width: 104px;
+    height: 34px;
+  }
+}
