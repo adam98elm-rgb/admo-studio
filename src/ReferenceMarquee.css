@@ -1,0 +1,111 @@
+.reference-section {
+  overflow: hidden;
+  padding: 27px 0 29px;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.reference-heading {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin: 0 10vw 18px;
+  color: #777a7b;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+}
+
+.reference-heading i {
+  display: block;
+  flex: 1;
+  height: 1px;
+  background: rgba(8, 9, 11, 0.14);
+}
+
+.reference-window {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+}
+
+.reference-track {
+  display: flex;
+  width: max-content;
+  animation: reference-marquee 54s linear infinite;
+  will-change: transform;
+}
+
+.reference-set {
+  display: flex;
+  align-items: center;
+  flex: none;
+}
+
+.reference-logo {
+  width: clamp(135px, 16vw, 220px);
+  height: 72px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  padding: 12px 25px;
+}
+
+.reference-logo img {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  filter: grayscale(1);
+  opacity: 0.72;
+  transition: filter 240ms ease, opacity 240ms ease, transform 240ms ease;
+}
+
+.reference-logo:hover img {
+  filter: grayscale(0);
+  opacity: 1;
+  transform: scale(1.06);
+}
+
+.reference-window:hover .reference-track,
+.reference-window:focus-within .reference-track {
+  animation-play-state: paused;
+}
+
+@keyframes reference-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@media (max-width: 760px) {
+  .reference-section {
+    padding: 23px 0 24px;
+  }
+
+  .reference-heading {
+    margin-inline: 24px;
+    margin-bottom: 14px;
+  }
+
+  .reference-logo {
+    width: 130px;
+    height: 58px;
+    padding-inline: 19px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reference-window {
+    overflow-x: auto;
+    -webkit-mask-image: none;
+    mask-image: none;
+    scrollbar-width: thin;
+  }
+
+  .reference-track {
+    animation: none;
+    will-change: auto;
+  }
+}

@@ -9,5 +9,6 @@ import "./Branding.css";
 import "./SectionCopy.css";
 import "./Polish.css";
 import "./SocialButtons.css";
+import "./ReferenceMarquee.css";
 
 createRoot(document.getElementById("root")!).render(<App />);
