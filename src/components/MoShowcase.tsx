@@ -1,0 +1,60 @@
+import { ArrowRight, ArrowUpRight, Instagram } from "lucide-react";
+import { moInstagramPosts } from "@/data/moInstagramPosts";
+
+type Language = "da" | "en";
+
+const content = {
+  da: {
+    label: "INFLUENCER & PARTNER",
+    title: "Mød Mo Salah",
+    intro: "Mo er content creator og influencer. Brands kan samarbejde med ham om sponsoreret indhold, partnerskaber og influencer-kampagner.",
+    follow: "FØLG PÅ INSTAGRAM",
+    booking: "BOOK MO TIL EN KAMPAGNE",
+    posts: "UDVALGT INDHOLD",
+    emptyTitle: "Udvalgt indhold på vej",
+    emptyText: "Her vises godkendte opslag, Reels eller videoer fra Mo. Indhold tilføjes manuelt, så hvert opslag linker direkte til originalen.",
+    view: "SE ORIGINALT OPSLAG",
+    creator: "CONTENT CREATOR · INFLUENCER",
+  },
+  en: {
+    label: "INFLUENCER & PARTNER",
+    title: "Meet Mo Salah",
+    intro: "Mo is a content creator and influencer. Brands can work with him on sponsored content, partnerships and influencer campaigns.",
+    follow: "FOLLOW ON INSTAGRAM",
+    booking: "BOOK MO FOR A CAMPAIGN",
+    posts: "SELECTED CONTENT",
+    emptyTitle: "Selected content coming soon",
+    emptyText: "Approved posts, Reels or videos from Mo will appear here. Content is added manually, with each item linking to the original post.",
+    view: "VIEW ORIGINAL POST",
+    creator: "CONTENT CREATOR · INFLUENCER",
+  },
+} as const;
+
+export default function MoShowcase({ lang }: { lang: Language }) {
+  const t = content[lang];
+
+  return <section id="influencers" className="mo-showcase dark-section">
+    <div className="section-label">05 / {t.label}</div>
+    <div className="mo-showcase-heading">
+      <div>
+        <p className="mo-showcase-role">{t.creator}</p>
+        <h2>{t.title}</h2>
+        <a className="mo-handle" href="https://www.instagram.com/cheftest1/" target="_blank" rel="noreferrer">@cheftest1</a>
+      </div>
+      <div className="mo-showcase-copy">
+        <p>{t.intro}</p>
+        <a className="button button-light" href="https://www.instagram.com/cheftest1/" target="_blank" rel="noreferrer"><Instagram size={15}/>{t.follow}<ArrowUpRight size={15}/></a>
+      </div>
+    </div>
+
+    <div className="mo-content-head"><span>{t.posts}</span><span>{String(moInstagramPosts.length).padStart(2, "0")}</span></div>
+    {moInstagramPosts.length ? <div className="mo-post-grid">{moInstagramPosts.map((post, index) => <article className="mo-post-card" key={`${post.instagramUrl}-${index}`}>
+      <div className="mo-post-media">
+        {post.type === "instagram" ? <iframe title={post.title} src={`${post.instagramUrl.replace(/\/$/, "")}/embed/`} loading="lazy" allow="encrypted-media; picture-in-picture"/> : post.type === "video" ? <video src={post.src} muted loop autoPlay playsInline preload="metadata"/> : <img src={post.src} alt={post.title} loading="lazy"/>}
+      </div>
+      <div className="mo-post-caption"><h3>{post.title}</h3><a href={post.instagramUrl} target="_blank" rel="noreferrer">{t.view}<ArrowUpRight size={14}/></a></div>
+    </article>)}</div> : <div className="mo-empty-state"><div className="mo-empty-mark"><Instagram size={25}/></div><div><h3>{t.emptyTitle}</h3><p>{t.emptyText}</p></div><span>CHEFTEST1 / INSTAGRAM</span></div>}
+
+    <div className="mo-booking-row"><p>{t.intro}</p><a className="text-link light-link" href="#contact">{t.booking}<ArrowRight size={16}/></a></div>
+  </section>;
+}
