@@ -1,4 +1,4 @@
-import { ArrowRight, ArrowUpRight, Instagram } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Instagram, Music2, Phone } from "lucide-react";
 import { moInstagramPosts } from "@/data/moInstagramPosts";
 
 type Language = "da" | "en";
@@ -14,7 +14,9 @@ const content = {
     title: "Mød Mo Salah",
     intro: "Mo er content creator og influencer. Brands kan samarbejde med ham om sponsoreret indhold, partnerskaber og influencer-kampagner.",
     follow: "FØLG PÅ INSTAGRAM",
+    followTikTok: "FØLG PÅ TIKTOK",
     booking: "BOOK MO TIL EN KAMPAGNE",
+    call: "RING: +45 31 68 49 00",
     posts: "UDVALGT INDHOLD",
     emptyTitle: "Udvalgt indhold på vej",
     emptyText: "Her vises godkendte opslag, Reels eller videoer fra Mo. Indhold tilføjes manuelt, så hvert opslag linker direkte til originalen.",
@@ -26,7 +28,9 @@ const content = {
     title: "Meet Mo Salah",
     intro: "Mo is a content creator and influencer. Brands can work with him on sponsored content, partnerships and influencer campaigns.",
     follow: "FOLLOW ON INSTAGRAM",
+    followTikTok: "FOLLOW ON TIKTOK",
     booking: "BOOK MO FOR A CAMPAIGN",
+    call: "CALL: +45 31 68 49 00",
     posts: "SELECTED CONTENT",
     emptyTitle: "Selected content coming soon",
     emptyText: "Approved posts, Reels or videos from Mo will appear here. Content is added manually, with each item linking to the original post.",
@@ -48,7 +52,10 @@ export default function MoShowcase({ lang }: { lang: Language }) {
       </div>
       <div className="mo-showcase-copy">
         <p>{t.intro}</p>
-        <a className="button button-light" href="https://www.instagram.com/cheftest1/" target="_blank" rel="noreferrer"><Instagram size={15}/>{t.follow}<ArrowUpRight size={15}/></a>
+        <div className="mo-social-links">
+          <a className="button button-light" href="https://www.instagram.com/cheftest1/" target="_blank" rel="noreferrer"><Instagram size={15}/>{t.follow}<ArrowUpRight size={15}/></a>
+          <a className="button button-outline" href="https://www.tiktok.com/@mohammedsalah320?_r=1&_t=ZN-9CCaV79qvop" target="_blank" rel="noreferrer"><Music2 size={15}/>{t.followTikTok}<ArrowUpRight size={15}/></a>
+        </div>
       </div>
     </div>
 
@@ -60,6 +67,6 @@ export default function MoShowcase({ lang }: { lang: Language }) {
       <div className="mo-post-caption"><a href={post.instagramUrl} target="_blank" rel="noreferrer">{t.view}<ArrowUpRight size={14}/></a></div>
     </article>)}</div> : <div className="mo-empty-state"><div className="mo-empty-mark"><Instagram size={25}/></div><div><h3>{t.emptyTitle}</h3><p>{t.emptyText}</p></div><span>CHEFTEST1 / INSTAGRAM</span></div>}
 
-    <div className="mo-booking-row"><p>{t.intro}</p><a className="text-link light-link" href="#contact">{t.booking}<ArrowRight size={16}/></a></div>
+    <div className="mo-booking-row"><p>{t.intro}</p><div className="mo-book-actions"><a className="text-link light-link" href="#contact">{t.booking}<ArrowRight size={16}/></a><a className="mo-phone-link" href="tel:+4531684900"><Phone size={15}/>{t.call}</a></div></div>
   </section>;
 }

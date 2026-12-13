@@ -8,5 +8,6 @@ import "./MoShowcase.css";
 import "./Branding.css";
 import "./SectionCopy.css";
 import "./Polish.css";
+import "./SocialButtons.css";
 
 createRoot(document.getElementById("root")!).render(<App />);

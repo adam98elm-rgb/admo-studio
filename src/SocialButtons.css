@@ -1,0 +1,48 @@
+.mo-social-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.mo-social-links .button {
+  gap: 10px;
+}
+
+.mo-social-links .button-outline {
+  color: var(--paper);
+  border-color: rgba(245, 245, 242, 0.48);
+}
+
+.mo-social-links .button-outline:hover {
+  color: var(--ink);
+  background: var(--paper);
+}
+
+.mo-book-actions {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.mo-phone-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: #b6c8d4;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  transition: color 180ms ease;
+}
+
+.mo-phone-link:hover {
+  color: white;
+}
+
+@media (max-width: 760px) {
+  .mo-book-actions {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 16px;
+  }
+}
