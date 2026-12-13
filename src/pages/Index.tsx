@@ -33,6 +33,23 @@ const Index = () => {
     document.title = lang === "da" ? "ADMO — Kreativ markedsføring & indhold" : "ADMO — Creative marketing & content";
     return () => window.removeEventListener("scroll", onScroll);
   }, [lang]);
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const targets = document.querySelectorAll<HTMLElement>(".intro-grid, .services-list, .network-content, .professional-film-copy, .brand-film-grid, .social-content-copy, .product-marketing-copy, .product-marketing-video, .mo-showcase-heading, .mo-post-grid, .about-grid, .contact-grid");
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    targets.forEach((target) => {
+      target.classList.add("reveal-on-scroll");
+      observer.observe(target);
+    });
+    return () => observer.disconnect();
+  }, []);
   const switchLang = (next: Lang) => { setLang(next); localStorage.setItem("admo-language", next); };
   const openMail = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
