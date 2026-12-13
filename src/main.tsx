@@ -5,6 +5,5 @@ import "./App.css";
 import "./Curve.css";
 import "./Examples.css";
 import "./Portfolio.css";
-import "./ProductMarketing.css";
 
 createRoot(document.getElementById("root")!).render(<App />);
