@@ -13,7 +13,7 @@ const content = {
   da: {
     label: "INFLUENCER & PARTNER",
     title: "Mød Mo Salah",
-    intro: "Mo er content creator og influencer. Brands kan samarbejde med ham om sponsoreret indhold, partnerskaber og influencer-kampagner.",
+    intro: "Mo er indholdsskaber og influencer. Virksomheder kan samarbejde med ham om sponsoreret indhold, partnerskaber og kampagner.",
     follow: "FØLG PÅ INSTAGRAM",
     followTikTok: "FØLG PÅ TIKTOK",
     booking: "BOOK MO TIL EN KAMPAGNE",
@@ -22,7 +22,7 @@ const content = {
     emptyTitle: "Udvalgt indhold på vej",
     emptyText: "Her vises godkendte opslag, Reels eller videoer fra Mo. Indhold tilføjes manuelt, så hvert opslag linker direkte til originalen.",
     view: "SE ORIGINALT OPSLAG",
-    creator: "CONTENT CREATOR · INFLUENCER",
+    creator: "INDHOLDSSKABER · INFLUENCER",
   },
   en: {
     label: "INFLUENCER & PARTNER",
@@ -68,7 +68,7 @@ export default function MoShowcase({ lang }: { lang: Language }) {
     <div className="mo-posts-toolbar"><div className="mo-content-head"><span>{t.posts}</span><span>{String(moInstagramPosts.length).padStart(2, "0")}</span></div>{moInstagramPosts.length > 1 && <div className="mo-carousel-controls"><button type="button" aria-label={lang === "da" ? "Forrige opslag" : "Previous post"} onClick={() => scrollPosts(-1)}><ArrowLeft size={17}/></button><button type="button" aria-label={lang === "da" ? "Næste opslag" : "Next post"} onClick={() => scrollPosts(1)}><ArrowRight size={17}/></button></div>}</div>
     {moInstagramPosts.length ? <div ref={postsRef} className="mo-post-grid" role="region" aria-label={`${t.posts} — ${lang === "da" ? "swajp for at se flere opslag" : "swipe to browse posts"}`} tabIndex={0}>{moInstagramPosts.map((post, index) => <article className="mo-post-card" key={`${post.instagramUrl}-${index}`}>
       <div className={`mo-post-media ${post.type === "instagram" ? "is-instagram-embed" : ""}`}>
-        {post.type === "instagram" ? <iframe title={post.title} src={getInstagramEmbedUrl(post.instagramUrl)} loading="lazy" allow="autoplay; encrypted-media; picture-in-picture" referrerPolicy="strict-origin-when-cross-origin"/> : post.type === "video" ? <video src={post.src} muted loop autoPlay playsInline preload="metadata"/> : <img src={post.src} alt={post.title} loading="lazy"/>}
+        {post.type === "instagram" ? <iframe title={post.title} src={getInstagramEmbedUrl(post.instagramUrl)} loading="lazy" allow="autoplay; encrypted-media; picture-in-picture" referrerPolicy="strict-origin-when-cross-origin"/> : post.type === "video" ? <video src={post.src} muted loop autoPlay playsInline preload="metadata"/> : <img src={post.src} alt={post.title} width="600" height="750" loading="lazy"/>}
       </div>
       <div className="mo-post-caption"><a href={post.instagramUrl} target="_blank" rel="noreferrer">{t.view}<ArrowUpRight size={14}/></a></div>
     </article>)}</div> : <div className="mo-empty-state"><div className="mo-empty-mark"><Instagram size={25}/></div><div><h3>{t.emptyTitle}</h3><p>{t.emptyText}</p></div><span>CHEFTEST1 / INSTAGRAM</span></div>}

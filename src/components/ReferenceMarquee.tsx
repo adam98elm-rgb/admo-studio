@@ -12,7 +12,7 @@ export default function ReferenceMarquee({ lang }: { lang: Language }) {
       <div className="reference-track">
         {[0, 1].map((set) => <div className="reference-set" key={set} aria-hidden={set === 1}>
           {logos.map((src, index) => <div className="reference-logo" key={`${set}-${src}`}>
-            <img src={src} alt={set === 0 ? `${lang === "da" ? "Referencelogo" : "Reference logo"} ${index + 1}` : ""} loading={set === 0 ? "eager" : "lazy"} />
+            <img src={src} alt={set === 0 ? `Referencelogo ${index + 1} fra ADMO` : ""} width="400" height="220" loading={set === 0 && index < 4 ? "eager" : "lazy"} />
           </div>)}
         </div>)}
       </div>

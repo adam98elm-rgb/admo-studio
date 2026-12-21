@@ -39,6 +39,7 @@ export default function WorkSection({ lang }: { lang: Language }) {
       </div>
       <div className="work-section light-section" id="work">
         <div className="section-label">03 / {t.workLabel}</div>
+        <h2 className="sr-only">{t.workTitle}</h2>
         <div className="brand-film-grid">
           <div className="brand-film-media"><video src="/media/admo-cars.mp4" controls muted loop autoPlay playsInline preload="metadata" aria-label={lang === "da" ? "Professionel kampagnefilm" : "Professional campaign film"}/></div>
           <div className="brand-film-media food-film-media"><video src="/media/food-cinematic.mp4" controls muted loop autoPlay playsInline preload="metadata" aria-label={lang === "da" ? "Professionel madfilm" : "Professional food film"}/></div>
@@ -51,7 +52,7 @@ export default function WorkSection({ lang }: { lang: Language }) {
         <h2>{t.socialTitle}</h2>
         <p>{t.socialText}</p>
       </div>
-      <div className="social-content-aside"><img src="/media/admo-logo.png" alt="ADMO"/><span>STRATEGI · INDHOLD · ORGANISK VÆKST</span></div>
+      <div className="social-content-aside"><img src="/media/admo-logo.png" alt="ADMO Studio — markedsføring og indholdsproduktion" width="340" height="144" loading="lazy"/><span>STRATEGI · INDHOLD · ORGANISK VÆKST</span></div>
     </section>
     <section className="product-marketing-section" aria-labelledby="product-marketing-title">
       <div className="product-marketing-copy">
