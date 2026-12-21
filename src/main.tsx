@@ -1,4 +1,4 @@
-import { hydrateRoot } from "react-dom/client";
+import { createRoot, hydrateRoot } from "react-dom/client";
 import App from "./App.tsx";
 import "./globals.css";
 import "./App.css";
@@ -11,4 +11,10 @@ import "./Polish.css";
 import "./SocialButtons.css";
 import "./ReferenceMarquee.css";
 
-hydrateRoot(document.getElementById("root")!, <App />);
+const root = document.getElementById("root")!;
+
+if (root.hasChildNodes()) {
+  hydrateRoot(root, <App />);
+} else {
+  createRoot(root).render(<App />);
+}
